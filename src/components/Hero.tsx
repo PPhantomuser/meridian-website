@@ -35,7 +35,7 @@ export function Hero() {
               </a>
             ))}
             
-            <a href="#download" className="group flex items-center gap-2 bg-[#DEDBC8] text-black rounded-full pl-4 pr-1.5 py-1.5 hover:gap-3 transition-all duration-300 ease-out cursor-pointer">
+            <a href="https://github.com/PPhantomuser/meridian-lang/releases/latest/download/meridian-mac-arm64" className="group flex items-center gap-2 bg-[#DEDBC8] text-black rounded-full pl-4 pr-1.5 py-1.5 hover:gap-3 transition-all duration-300 ease-out cursor-pointer">
               <span className="text-sm font-semibold tracking-wide">Download v0.1.0</span>
               <div className="w-6 h-6 bg-black rounded-full flex items-center justify-center text-white transition-transform duration-300 ease-out group-hover:scale-110">
                 <ArrowRight className="text-white w-3.5 h-3.5" strokeWidth={2.5} />
@@ -70,6 +70,7 @@ export function Hero() {
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.7, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                onClick={() => window.location.href = 'https://github.com/PPhantomuser/meridian-lang/releases/latest/download/meridian-mac-arm64'}
                 className="group flex items-center gap-2 bg-[#DEDBC8] text-black rounded-full pl-6 pr-1.5 py-1.5 w-fit hover:gap-4 transition-all duration-300 ease-out"
               >
                 <span className="text-sm font-semibold">Download v0.1.0</span>

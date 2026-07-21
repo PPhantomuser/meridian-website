@@ -6,7 +6,7 @@ export function QuickStart() {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText("curl --proto '=https' --tlsv1.2 -sSf https://meridian-lang.org/install.sh | sh");
+    navigator.clipboard.writeText("curl --proto '=https' --tlsv1.2 -sSf https://meridian-lang.vercel.app/install.sh | sh");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -33,7 +33,7 @@ export function QuickStart() {
             <div className="p-6 md:p-8 flex justify-between items-center gap-4">
               <code className="text-[#DEDBC8] font-mono text-xs md:text-sm overflow-x-auto whitespace-nowrap">
                 <span className="text-gray-500 mr-4">$</span>
-                curl --proto '=https' --tlsv1.2 -sSf https://meridian-lang.org/install.sh | sh
+                curl --proto '=https' --tlsv1.2 -sSf https://meridian-lang.vercel.app/install.sh | sh
               </code>
               <button onClick={handleCopy} className="text-gray-500 hover:text-[#E1E0CC] transition-colors shrink-0">
                 <Copy className="w-4 h-4" />
@@ -50,7 +50,7 @@ export function QuickStart() {
           >
              <div className="absolute inset-0 bg-noise opacity-[0.03] pointer-events-none" />
              <code className="text-[#E1E0CC] font-mono text-sm">
-                <span className="text-gray-500 mr-3">$</span>merid run hello.mer
+                <span className="text-gray-500 mr-3">$</span>meridian run hello.mer
              </code>
           </motion.div>
         </div>

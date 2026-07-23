@@ -37,9 +37,9 @@ export function DocsLayout() {
   ];
 
   return (
-    <div className="bg-black h-screen font-sans text-[#E1E0CC] flex flex-col md:flex-row overflow-hidden">
+    <div className="bg-black min-h-screen md:h-screen font-sans text-[#E1E0CC] flex flex-col md:flex-row overflow-x-hidden md:overflow-hidden">
       {/* Sidebar */}
-      <aside className="w-full md:w-64 lg:w-80 bg-[#111] border-r border-white/5 flex flex-col h-full shrink-0 overflow-y-auto">
+      <aside className="w-full md:w-64 lg:w-80 bg-[#111] border-r border-white/5 flex flex-col shrink-0 md:h-full md:overflow-y-auto">
         <div className="p-6 border-b border-white/5 flex items-center justify-between sticky top-0 bg-[#111]/90 backdrop-blur z-10">
           <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <ArrowLeft className="w-4 h-4 text-gray-400" />
@@ -73,7 +73,7 @@ export function DocsLayout() {
       </aside>
 
       {/* Main Content Area */}
-      <main ref={mainRef} className="flex-grow min-w-0 bg-[#0a0a0a] h-full overflow-y-auto relative">
+      <main ref={mainRef} className="flex-grow min-w-0 bg-[#0a0a0a] md:h-full md:overflow-y-auto relative">
         <div 
           className="sticky top-0 left-0 h-1 bg-gradient-to-r from-[#DEDBC8] to-white transition-all duration-150 z-50 rounded-r-full shadow-[0_0_10px_rgba(222,219,200,0.5)]" 
           style={{ width: `${scrollProgress}%` }} 

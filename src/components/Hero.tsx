@@ -20,22 +20,22 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 pointer-events-none" />
 
         {/* Navbar */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 z-10 flex">
-          <div className="bg-black/80 backdrop-blur-md rounded-b-3xl px-4 md:px-8 py-2 md:py-3 flex items-center gap-4 sm:gap-6 md:gap-8 border-x border-b border-white/10 whitespace-nowrap">
-            <div className="w-8 h-8 md:w-10 md:h-10">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 z-10 flex w-full md:w-auto px-4 md:px-0">
+          <div className="w-full bg-black/80 backdrop-blur-md rounded-b-3xl px-4 md:px-8 py-2 md:py-3 flex items-center gap-4 sm:gap-6 md:gap-8 border-x border-b border-white/10 whitespace-nowrap overflow-x-auto md:overflow-visible">
+            <div className="w-8 h-8 md:w-10 md:h-10 shrink-0">
               <img src="./meridian-logo.svg" alt="Meridian Logo" className="w-full h-full object-contain" />
             </div>
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className="text-[9px] sm:text-[11px] font-medium uppercase tracking-[0.15em] text-[#DEDBC8]/80 transition-colors duration-300 hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] cursor-pointer"
+                className="text-[9px] sm:text-[11px] font-medium uppercase tracking-[0.15em] text-[#DEDBC8]/80 transition-colors duration-300 hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] cursor-pointer shrink-0"
               >
                 {item.label}
               </a>
             ))}
             
-            <a href="https://github.com/PPhantomuser/meridian-lang/releases/latest/download/meridian-mac-arm64" className="group flex items-center gap-2 bg-[#DEDBC8] text-black rounded-full pl-4 pr-1.5 py-1.5 hover:gap-3 transition-all duration-300 ease-out cursor-pointer">
+            <a href="https://github.com/PPhantomuser/meridian-lang/releases/latest/download/meridian-mac-arm64" className="hidden sm:flex group items-center gap-2 bg-[#DEDBC8] text-black rounded-full pl-4 pr-1.5 py-1.5 hover:gap-3 transition-all duration-300 ease-out cursor-pointer shrink-0 ml-auto md:ml-0">
               <span className="text-sm font-semibold tracking-wide">Download v0.1.0</span>
               <div className="w-6 h-6 bg-black rounded-full flex items-center justify-center text-white transition-transform duration-300 ease-out group-hover:scale-110">
                 <ArrowRight className="text-white w-3.5 h-3.5" strokeWidth={2.5} />
@@ -53,7 +53,7 @@ export function Hero() {
               </div>
               <WordsPullUp
                 text="Meridian"
-                className="text-8xl lg:text-[10rem] xl:text-[13rem] font-medium tracking-tighter leading-none"
+                className="text-[4rem] sm:text-6xl md:text-8xl lg:text-[10rem] xl:text-[13rem] font-medium tracking-tighter leading-none"
                 style={{ color: "#E1E0CC" }}
               />
             </div>

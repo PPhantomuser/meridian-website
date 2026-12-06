@@ -33,14 +33,14 @@ export function Footer() {
               </div>
               <div className="relative w-full sm:w-auto">
                 <select className="appearance-none bg-[#141414] border border-white/10 hover:border-white/20 text-[#DEDBC8] rounded-full px-5 py-3 pr-10 outline-none font-medium text-sm transition-colors cursor-pointer w-full sm:w-auto shadow-[0_0_15px_rgba(0,0,0,0.5)]">
-                  <option>v0.1.0 (Stable)</option>
+                  <option>v0.2.0 (Stable)</option>
                   <option>Nightly</option>
                 </select>
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500 text-[10px]">▼</div>
               </div>
               
               <a href={getDownloadUrl()} className="group flex items-center justify-between sm:justify-center gap-2 bg-[#DEDBC8] text-black rounded-full pl-4 pr-1.5 py-1.5 hover:gap-3 transition-all duration-300 ease-out w-full sm:w-auto">
-                <span className="text-sm font-semibold tracking-wide whitespace-nowrap">Download v0.1.0</span>
+                <span className="text-sm font-semibold tracking-wide whitespace-nowrap">Download v0.2.0</span>
                 <div className="w-6 h-6 bg-black rounded-full flex items-center justify-center text-white transition-transform duration-300 ease-out group-hover:scale-110 shrink-0">
                   <ArrowRight className="text-white w-3.5 h-3.5" strokeWidth={2.5} />
                 </div>

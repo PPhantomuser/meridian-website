@@ -45,32 +45,32 @@ export function CodeShowcase() {
           {activeTab === 'traits' && (
             <>
               {/* Window 1 */}
-              <CodeWindow filename="traits.merid">
+              <CodeWindow filename="traits.mer">
                 <span className="text-[#DEDBC8] opacity-70">trait</span> <span className="text-[#E1E0CC]">Shape</span> {'{'}<br />
-                {'    '}<span className="text-[#DEDBC8] opacity-70">fn</span> <span className="text-white">area</span>(&self) -&gt; <span className="text-[#E1E0CC]">f64</span>;<br />
+                {'    '}<span className="text-[#DEDBC8] opacity-70">fn</span> <span className="text-white">area</span>(&self) -&gt; <span className="text-[#E1E0CC]">Number</span>;<br />
                 {'}'}<br /><br />
-                <span className="text-[#DEDBC8] opacity-70">struct</span> <span className="text-[#E1E0CC]">Circle</span> {'{'} radius: <span className="text-[#E1E0CC]">f64</span> {'}'}<br /><br />
+                <span className="text-[#DEDBC8] opacity-70">struct</span> <span className="text-[#E1E0CC]">Circle</span> {'{'} radius: <span className="text-[#E1E0CC]">Number</span> {'}'}<br /><br />
                 <span className="text-[#DEDBC8] opacity-70">impl</span> <span className="text-[#E1E0CC]">Shape</span> <span className="text-[#DEDBC8] opacity-70">for</span> <span className="text-[#E1E0CC]">Circle</span> {'{'}<br />
-                {'    '}<span className="text-[#DEDBC8] opacity-70">fn</span> <span className="text-white">area</span>(&self) -&gt; <span className="text-[#E1E0CC]">f64</span> {'{'}<br />
+                {'    '}<span className="text-[#DEDBC8] opacity-70">fn</span> <span className="text-white">area</span>(&self) -&gt; <span className="text-[#E1E0CC]">Number</span> {'{'}<br />
                 {'        '}<span className="text-[#DEDBC8] opacity-70">return</span> <span className="text-gray-400">3.14159</span> * self.radius * self.radius;<br />
                 {'    }'}<br />
                 {'}'}
               </CodeWindow>
 
               {/* Window 2 */}
-              <CodeWindow filename="generics.merid">
+              <CodeWindow filename="generics.mer">
                 <span className="text-gray-500 italic">// Meridian supports zero-cost generics</span><br />
                 <span className="text-[#DEDBC8] opacity-70">struct</span> <span className="text-[#E1E0CC]">Box</span>&lt;<span className="text-[#E1E0CC]">T</span>&gt; {'{'}<br />
                 {'    '}value: <span className="text-[#E1E0CC]">T</span><br />
                 {'}'}<br /><br />
                 <span className="text-[#DEDBC8] opacity-70">fn</span> <span className="text-[#E1E0CC]">main</span>() {'{'}<br />
-                {'    '}<span className="text-[#DEDBC8] opacity-70">let</span> int_box = <span className="text-[#E1E0CC]">Box</span>&lt;<span className="text-[#E1E0CC]">i64</span>&gt; {'{'} value: <span className="text-gray-400">42</span> {'}'};<br />
+                {'    '}<span className="text-[#DEDBC8] opacity-70">let</span> int_box = <span className="text-[#E1E0CC]">Box</span>&lt;<span className="text-[#E1E0CC]">Int</span>&gt; {'{'} value: <span className="text-gray-400">42</span> {'}'};<br />
                 {'    '}<span className="text-[#DEDBC8] opacity-70">let</span> str_box = <span className="text-[#E1E0CC]">Box</span>&lt;<span className="text-[#E1E0CC]">str</span>&gt; {'{'} value: <span className="text-gray-400">"Safe"</span> {'}'};<br />
                 {'}'}
               </CodeWindow>
 
               {/* Window 3 */}
-              <CodeWindow filename="bounds.merid">
+              <CodeWindow filename="bounds.mer">
                 <span className="text-gray-500 italic">// Functions can enforce bounds</span><br />
                 <span className="text-[#DEDBC8] opacity-70">fn</span> <span className="text-[#E1E0CC]">print_area</span>&lt;<span className="text-[#E1E0CC]">T</span>: <span className="text-[#E1E0CC]">Shape</span>&gt;(item: <span className="text-[#E1E0CC]">T</span>) {'{'}<br />
                 {'    '}<span className="text-[#DEDBC8] opacity-70">let</span> a = item.area();<br />
@@ -87,7 +87,7 @@ export function CodeShowcase() {
           {activeTab === 'error' && (
             <>
               {/* Window 1 */}
-              <CodeWindow filename="result.merid">
+              <CodeWindow filename="result.mer">
                 <span className="text-[#DEDBC8] opacity-70">import</span> <span className="text-gray-400">"meridian-core"</span>;<br /><br />
                 <span className="text-[#DEDBC8] opacity-70">fn</span> <span className="text-[#E1E0CC]">read_config</span>(path: <span className="text-[#E1E0CC]">str</span>) -&gt; <span className="text-[#E1E0CC]">Result</span>&lt;<span className="text-[#E1E0CC]">str</span>, <span className="text-[#E1E0CC]">Error</span>&gt; {'{'}<br />
                 {'    '}<span className="text-gray-500 italic">// Safely propagate errors without nesting</span><br />
@@ -98,7 +98,7 @@ export function CodeShowcase() {
               </CodeWindow>
 
               {/* Window 2 */}
-              <CodeWindow filename="match.merid">
+              <CodeWindow filename="match.mer">
                 <span className="text-[#DEDBC8] opacity-70">fn</span> <span className="text-[#E1E0CC]">parse_port</span>(input: <span className="text-[#E1E0CC]">str</span>) {'{'}<br />
                 {'    '}<span className="text-gray-500 italic">// The compiler enforces exhaustive matches</span><br />
                 {'    '}<span className="text-[#DEDBC8] opacity-70">match</span> input.parse_i64() {'{'}<br />
@@ -109,8 +109,8 @@ export function CodeShowcase() {
               </CodeWindow>
 
               {/* Window 3 */}
-              <CodeWindow filename="option.merid">
-                <span className="text-[#DEDBC8] opacity-70">fn</span> <span className="text-[#E1E0CC]">get_user</span>(id: <span className="text-[#E1E0CC]">i64</span>) -&gt; <span className="text-[#E1E0CC]">Option</span>&lt;<span className="text-[#E1E0CC]">User</span>&gt; {'{'}<br />
+              <CodeWindow filename="option.mer">
+                <span className="text-[#DEDBC8] opacity-70">fn</span> <span className="text-[#E1E0CC]">get_user</span>(id: <span className="text-[#E1E0CC]">Int</span>) -&gt; <span className="text-[#E1E0CC]">Option</span>&lt;<span className="text-[#E1E0CC]">User</span>&gt; {'{'}<br />
                 {'    '}<span className="text-[#DEDBC8] opacity-70">if</span> id == <span className="text-gray-400">0</span> {'{'}<br />
                 {'        '}<span className="text-[#DEDBC8] opacity-70">return</span> <span className="text-[#E1E0CC]">None</span>;<br />
                 {'    }'}<br />
@@ -126,7 +126,7 @@ export function CodeShowcase() {
           {activeTab === 'capability' && (
             <>
               {/* Window 1 */}
-              <CodeWindow filename="network.merid">
+              <CodeWindow filename="network.mer">
                 <span className="text-[#DEDBC8] opacity-70">import</span> <span className="text-gray-400">"meridian-net"</span>;<br /><br />
                 <span className="text-[#DEDBC8] opacity-70">fn</span> <span className="text-[#E1E0CC]">fetch_data</span>() {'{'}<br />
                 {'    '}<span className="text-gray-500 italic">// Panics unless run with `--allow-net`</span><br />
@@ -136,7 +136,7 @@ export function CodeShowcase() {
               </CodeWindow>
 
               {/* Window 2 */}
-              <CodeWindow filename="fs.merid">
+              <CodeWindow filename="fs.mer">
                 <span className="text-[#DEDBC8] opacity-70">import</span> <span className="text-gray-400">"meridian-fs"</span>;<br /><br />
                 <span className="text-[#DEDBC8] opacity-70">fn</span> <span className="text-[#E1E0CC]">write_log</span>() {'{'}<br />
                 {'    '}<span className="text-gray-500 italic">// Panics unless run with `--allow-fs`</span><br />
@@ -146,7 +146,7 @@ export function CodeShowcase() {
               </CodeWindow>
 
               {/* Window 3 */}
-              <CodeWindow filename="os.merid">
+              <CodeWindow filename="os.mer">
                 <span className="text-[#DEDBC8] opacity-70">import</span> <span className="text-gray-400">"meridian-os"</span>;<br /><br />
                 <span className="text-[#DEDBC8] opacity-70">fn</span> <span className="text-[#E1E0CC]">execute_script</span>() {'{'}<br />
                 {'    '}<span className="text-gray-500 italic">// Panics unless run with `--allow-run`</span><br />

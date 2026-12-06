@@ -35,14 +35,23 @@ if [ "$OS" = "darwin" ]; then
     OS="mac"
 elif [ "$OS" = "linux" ]; then
     OS="linux"
+elif echo "$OS" | grep -q "mingw\|msys\|cygwin"; then
+    OS="windows"
+    # Windows releases have .exe extension
+    RELEASE_FILE="${BIN_NAME}-${OS}-${ARCH}.exe"
+    DOWNLOAD_URL="https://github.com/${REPO}/releases/latest/download/${RELEASE_FILE}"
+    BIN_NAME="${BIN_NAME}.exe"
 else
     echo "Unsupported operating system: $OS"
     exit 1
 fi
 
-# We expect releases to be named like: meridian-mac-arm64
-RELEASE_FILE="${BIN_NAME}-${OS}-${ARCH}"
-DOWNLOAD_URL="https://github.com/${REPO}/releases/latest/download/${RELEASE_FILE}"
+if [ "$OS" != "windows" ]; then
+    RELEASE_FILE="${BIN_NAME}-${OS}-${ARCH}"
+    DOWNLOAD_URL="https://github.com/${REPO}/releases/latest/download/${RELEASE_FILE}"
+fi
+
+
 
 echo ">> Downloading Meridian for ${OS} (${ARCH})..."
 
@@ -50,11 +59,19 @@ mkdir -p "$INSTALL_DIR"
 
 if curl -sSfL "$DOWNLOAD_URL" -o "$INSTALL_DIR/$BIN_NAME"; then
     chmod +x "$INSTALL_DIR/$BIN_NAME"
-    echo ">> Successfully downloaded."
+    echo ">> Successfully downloaded $BIN_NAME."
 else
     echo "Error: Failed to download from $DOWNLOAD_URL"
     echo "Make sure the release exists on GitHub!"
     exit 1
+fi
+
+if [ "$OS" != "windows" ]; then
+    RUNTIME_FILE="libmeridian_runtime-${OS}-${ARCH}.a"
+    RUNTIME_URL="https://github.com/${REPO}/releases/latest/download/${RUNTIME_FILE}"
+    if curl -sSfL "$RUNTIME_URL" -o "$INSTALL_DIR/libmeridian_runtime.a" 2>/dev/null; then
+        echo ">> Successfully downloaded AOT runtime staticlib."
+    fi
 fi
 
 # Add to PATH

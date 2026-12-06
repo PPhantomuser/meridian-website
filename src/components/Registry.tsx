@@ -64,7 +64,7 @@ export function Registry() {
           <motion.div initial={{ y: 20, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="h-full">
             <PackageCard 
               title="meridian-core" 
-              version="v0.1.0" 
+              version="v0.2.0" 
               description="The foundational primitives, data structures, and core types." 
               cmd="merid pkg fetch meridian-core" 
             />
@@ -72,7 +72,7 @@ export function Registry() {
           <motion.div initial={{ y: 20, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="h-full">
             <PackageCard 
               title="meridian-math" 
-              version="v0.1.0" 
+              version="v0.2.0" 
               description="Standard mathematical operations, cryptography helpers, and high-precision utilities." 
               cmd="merid pkg fetch meridian-math" 
             />

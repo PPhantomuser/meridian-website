@@ -1,8 +1,53 @@
 import { Search, Copy, Check } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 
-function PackageCard({ title, version, description, cmd }: { title: string, version: string, description: string, cmd: string }) {
+const PACKAGES = [
+  {
+    title: "meridian-std",
+    version: "v0.2.0",
+    description: "Ergonomic collections (Stack), text utilities, and epoch time helpers compiled for VM & AOT.",
+    cmd: "meridian pkg search meridian-std",
+  },
+  {
+    title: "meridian-agent",
+    version: "v0.2.0",
+    description: "Typed AI tool-calling schemas (ToolSpec) and MCP JSON-RPC 2.0 response builders.",
+    cmd: "meridian pkg search meridian-agent",
+  },
+  {
+    title: "meridian-web",
+    version: "v0.2.0",
+    description: "Lightweight HTTP/1.1 & JSON API response builders (HttpResponse, http_ok, http_json).",
+    cmd: "meridian pkg search meridian-web",
+  },
+  {
+    title: "meridian-cli",
+    version: "v0.2.0",
+    description: "Zero-boilerplate CLI app metadata, flag checking, and key-value argument parsing.",
+    cmd: "meridian pkg search meridian-cli",
+  },
+  {
+    title: "meridian-ffi",
+    version: "v0.2.0",
+    description: "Safe wrappers around capability-gated C shared-library FFI (dlopen, dlsym, dlcall).",
+    cmd: "meridian pkg search meridian-ffi",
+  },
+  {
+    title: "meridian-core",
+    version: "v0.2.0",
+    description: "Foundational primitives, Option/Result helpers, and core language types.",
+    cmd: "meridian pkg search meridian-core",
+  },
+  {
+    title: "meridian-math",
+    version: "v0.2.0",
+    description: "Standard mathematical constants, powers, roots, and numeric utilities.",
+    cmd: "meridian pkg search meridian-math",
+  },
+];
+
+function PackageCard({ title, version, description, cmd }: { title: string; version: string; description: string; cmd: string }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
@@ -22,7 +67,7 @@ function PackageCard({ title, version, description, cmd }: { title: string, vers
       
       <button 
         onClick={handleCopy}
-        className="flex items-center justify-between w-full px-4 py-3.5 rounded-xl bg-black border border-white/10 hover:border-white/20 transition-all duration-300 text-left group/btn relative z-10"
+        className="flex items-center justify-between w-full px-4 py-3.5 rounded-xl bg-black border border-white/10 hover:border-white/20 transition-all duration-300 text-left group/btn relative z-10 cursor-pointer"
       >
         <span className="text-gray-500 font-mono text-xs truncate mr-4 group-hover/btn:text-gray-400 transition-colors">{cmd}</span>
         {copied ? (
@@ -36,6 +81,16 @@ function PackageCard({ title, version, description, cmd }: { title: string, vers
 }
 
 export function Registry() {
+  const [query, setQuery] = useState("");
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return PACKAGES;
+    return PACKAGES.filter(
+      (p) => p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)
+    );
+  }, [query]);
+
   return (
     <section id="registry" className="px-4 py-16 md:px-6 md:py-24 w-full relative">
       <div className="max-w-5xl mx-auto flex flex-col gap-16 relative z-10">
@@ -54,29 +109,32 @@ export function Registry() {
         >
           <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" strokeWidth={2} />
           <input 
-            type="text" 
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
             placeholder="Search for packages..."
             className="w-full bg-[#111] border border-white/10 rounded-2xl py-5 pl-14 pr-6 text-[#E1E0CC] placeholder:text-gray-600 focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all font-mono text-sm shadow-xl"
           />
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <motion.div initial={{ y: 20, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="h-full">
-            <PackageCard 
-              title="meridian-core" 
-              version="v0.2.0" 
-              description="The foundational primitives, data structures, and core types." 
-              cmd="merid pkg fetch meridian-core" 
-            />
-          </motion.div>
-          <motion.div initial={{ y: 20, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="h-full">
-            <PackageCard 
-              title="meridian-math" 
-              version="v0.2.0" 
-              description="Standard mathematical operations, cryptography helpers, and high-precision utilities." 
-              cmd="merid pkg fetch meridian-math" 
-            />
-          </motion.div>
+          {filtered.map((pkg, idx) => (
+            <motion.div
+              key={pkg.title}
+              initial={{ y: 20, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.05 }}
+              className="h-full"
+            >
+              <PackageCard
+                title={pkg.title}
+                version={pkg.version}
+                description={pkg.description}
+                cmd={pkg.cmd}
+              />
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

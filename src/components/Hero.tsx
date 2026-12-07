@@ -6,6 +6,7 @@ export function Hero() {
   const navItems = [
     { label: "Docs", href: "#docs" },
     { label: "Registry", href: "#registry" },
+    { label: "Extensions", href: "#extensions" },
     { label: "Community", href: "#community" }
   ];
 
@@ -36,7 +37,7 @@ export function Hero() {
             ))}
             
             <a href="https://github.com/PPhantomuser/meridian-lang/releases/latest/download/meridian-mac-arm64" className="hidden sm:flex group items-center gap-2 bg-[#DEDBC8] text-black rounded-full pl-4 pr-1.5 py-1.5 hover:gap-3 transition-all duration-300 ease-out cursor-pointer shrink-0 ml-auto md:ml-0">
-              <span className="text-sm font-semibold tracking-wide">Download v0.2.0</span>
+              <span className="text-sm font-semibold tracking-wide">Download v0.2.1</span>
               <div className="w-6 h-6 bg-black rounded-full flex items-center justify-center text-white transition-transform duration-300 ease-out group-hover:scale-110">
                 <ArrowRight className="text-white w-3.5 h-3.5" strokeWidth={2.5} />
               </div>
@@ -73,7 +74,7 @@ export function Hero() {
                 onClick={() => window.location.href = 'https://github.com/PPhantomuser/meridian-lang/releases/latest/download/meridian-mac-arm64'}
                 className="group flex items-center gap-2 bg-[#DEDBC8] text-black rounded-full pl-6 pr-1.5 py-1.5 w-fit hover:gap-4 transition-all duration-300 ease-out"
               >
-                <span className="text-sm font-semibold">Download v0.2.0</span>
+                <span className="text-sm font-semibold">Download v0.2.1</span>
                 <div className="w-9 h-9 bg-black rounded-full flex items-center justify-center text-white transition-transform duration-300 ease-out group-hover:scale-110">
                   <ArrowRight className="text-white w-4 h-4" strokeWidth={2.5} />
                 </div>

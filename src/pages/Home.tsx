@@ -6,6 +6,7 @@ import { Registry } from "../components/Registry";
 import { ArchitectureGrid } from "../components/ArchitectureGrid";
 import { IntegratedToolchain } from "../components/IntegratedToolchain";
 import { QuickStart } from "../components/QuickStart";
+import { ExtensionsSection } from "../components/ExtensionsSection";
 import { CommunitySection } from "../components/CommunitySection";
 import { Footer } from "../components/Footer";
 
@@ -20,6 +21,7 @@ export default function Home() {
       <ArchitectureGrid />
       <IntegratedToolchain />
       <QuickStart />
+      <ExtensionsSection />
       <CommunitySection />
       <Footer />
     </div>

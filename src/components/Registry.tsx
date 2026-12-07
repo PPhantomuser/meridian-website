@@ -45,6 +45,24 @@ const PACKAGES = [
     description: "Standard mathematical constants, powers, roots, and numeric utilities.",
     cmd: "meridian pkg search meridian-math",
   },
+  {
+    title: "meridian-py",
+    version: "v0.3.1",
+    description: "Embedded libpython FFI bridge (py_eval, py_call) gated by --allow-ffi.",
+    cmd: "meridian pkg search meridian-py",
+  },
+  {
+    title: "meridian-regex",
+    version: "v0.3.1",
+    description: "Built-in regular expression matching, search, and replacement.",
+    cmd: "meridian pkg search meridian-regex",
+  },
+  {
+    title: "meridian-time",
+    version: "v0.3.1",
+    description: "ISO-8601 date/time formatting, parsing, timezone offsets, and durations.",
+    cmd: "meridian pkg search meridian-time",
+  },
 ];
 
 function PackageCard({ title, version, description, cmd }: { title: string; version: string; description: string; cmd: string }) {

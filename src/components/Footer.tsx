@@ -5,11 +5,22 @@ import { ArrowRight, Github, Twitter, MessageSquare } from "lucide-react";
 
 export function Footer() {
   const [os, setOs] = useState("macOS");
+  const [version, setVersion] = useState("v0.2.1");
 
   const getDownloadUrl = () => {
-    if (os === "Windows") return "https://github.com/PPhantomuser/meridian-lang/releases/latest/download/meridian-windows-x86_64.exe";
-    if (os === "Linux") return "https://github.com/PPhantomuser/meridian-lang/releases/latest/download/meridian-linux-x86_64";
-    return "https://github.com/PPhantomuser/meridian-lang/releases/latest/download/meridian-mac-arm64";
+    const file =
+      os === "Windows"
+        ? "meridian-windows-x86_64.exe"
+        : os === "Linux"
+          ? "meridian-linux-x86_64"
+          : "meridian-mac-arm64";
+    if (version === "v0.2.0") {
+      return `https://github.com/PPhantomuser/meridian-lang/releases/download/v0.2.0/${file}`;
+    }
+    if (version === "v0.2.1") {
+      return `https://github.com/PPhantomuser/meridian-lang/releases/download/v0.2.1/${file}`;
+    }
+    return `https://github.com/PPhantomuser/meridian-lang/releases/latest/download/${file}`;
   };
   return (
     <footer className="w-full relative bg-black pt-32 pb-8 px-4 md:px-6 border-t border-white/5">
@@ -32,15 +43,19 @@ export function Footer() {
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500 text-[10px]">▼</div>
               </div>
               <div className="relative w-full sm:w-auto">
-                <select className="appearance-none bg-[#141414] border border-white/10 hover:border-white/20 text-[#DEDBC8] rounded-full px-5 py-3 pr-10 outline-none font-medium text-sm transition-colors cursor-pointer w-full sm:w-auto shadow-[0_0_15px_rgba(0,0,0,0.5)]">
-                  <option>v0.2.0 (Stable)</option>
-                  <option>Nightly</option>
+                <select
+                  value={version}
+                  onChange={(e) => setVersion(e.target.value)}
+                  className="appearance-none bg-[#141414] border border-white/10 hover:border-white/20 text-[#DEDBC8] rounded-full px-5 py-3 pr-10 outline-none font-medium text-sm transition-colors cursor-pointer w-full sm:w-auto shadow-[0_0_15px_rgba(0,0,0,0.5)]">
+                  <option value="v0.2.1">v0.2.1 (Latest)</option>
+                  <option value="v0.2.0">v0.2.0 (Previous)</option>
+                  <option value="Nightly">Nightly</option>
                 </select>
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500 text-[10px]">▼</div>
               </div>
               
               <a href={getDownloadUrl()} className="group flex items-center justify-between sm:justify-center gap-2 bg-[#DEDBC8] text-black rounded-full pl-4 pr-1.5 py-1.5 hover:gap-3 transition-all duration-300 ease-out w-full sm:w-auto">
-                <span className="text-sm font-semibold tracking-wide whitespace-nowrap">Download v0.2.0</span>
+                <span className="text-sm font-semibold tracking-wide whitespace-nowrap">Download {version}</span>
                 <div className="w-6 h-6 bg-black rounded-full flex items-center justify-center text-white transition-transform duration-300 ease-out group-hover:scale-110 shrink-0">
                   <ArrowRight className="text-white w-3.5 h-3.5" strokeWidth={2.5} />
                 </div>
@@ -48,7 +63,7 @@ export function Footer() {
             </div>
             
             <p className="text-gray-500 font-mono text-[10px] sm:text-xs mt-3 tracking-wide text-center">
-              Release Date: July 2026 &bull; License: MIT &bull; Size: ~14MB &bull; SHA-256: a1b2c3d4
+              Release Date: {version === "v0.2.0" ? "July 2026" : "December 2026"} &bull; License: MIT &bull; Size: ~14MB &bull; {version}
             </p>
           </div>
         </div>

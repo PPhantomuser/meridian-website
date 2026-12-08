@@ -44,13 +44,36 @@ const MINI_CHARTS = [
   },
 ];
 
+const ADVANTAGE_CHARTS = [
+  {
+    title: "Compile Speed (9.7× Faster Than Rust)",
+    subtitle: "fib AOT build — ms (lower is better)",
+    bars: [
+      { name: "Meridian", val: "66.1 ms", pct: 14, mer: true },
+      { name: "C (-O3)", val: "325.8 ms", pct: 52, mer: false },
+      { name: "Rust (-O)", val: "638.6 ms", pct: 100, mer: false },
+    ],
+  },
+  {
+    title: "AI Error Diagnostics (8.5× Fewer Tokens)",
+    subtitle: "Type error JSON — bytes (lower is better)",
+    bars: [
+      { name: "Meridian", val: "268 B", pct: 15, mer: true },
+      { name: "Rust JSON", val: "2,285 B", pct: 100, mer: false },
+    ],
+  },
+];
+
 const TABLE_ROWS = [
   { metric: "fib(38) (39,088,169)", mer: "184.68 ms", c: "108.19 ms", rs: "110.17 ms", node: "289.22 ms", py: "3,513.75 ms" },
   { metric: "10M IEEE-754 f64 Loop", mer: "43.99 ms", c: "20.61 ms", rs: "20.49 ms", node: "40.20 ms", py: "811.80 ms" },
   { metric: "Primes ≤ 100,000 (9,592)", mer: "15.74 ms", c: "12.42 ms", rs: "13.53 ms", node: "34.61 ms", py: "110.10 ms" },
+  { metric: "Text + JSON (50k iters)", mer: "0.04s (564 B)", c: "—", rs: "0.00s (644 B+)", node: "—", py: "0.09s (383 B)" },
   { metric: "Compile Time (fib)", mer: "66.1 ms", c: "325.8 ms", rs: "638.6 ms", node: "—", py: "—" },
   { metric: "AI Error JSON Size", mer: "268 B", c: "—", rs: "2,285 B", node: "—", py: "Runtime only" },
   { metric: "fib Source Size", mer: "145 B", c: "146 B", rs: "146 B", node: "96 B", py: "137 B" },
+  { metric: "Toolchain Footprint", mer: "2.78 MB", c: "~100+ MB", rs: "Multi-GB", node: "~120 MB", py: "~100 MB+" },
+  { metric: "Safety & Sandbox", mer: "Static + Sandbox", c: "Manual / None", rs: "Static / None", node: "Dynamic / None", py: "Dynamic / None" },
 ];
 
 export function BenchmarksSection() {
@@ -150,6 +173,38 @@ export function BenchmarksSection() {
                         />
                       </div>
                       <span className={`text-[10px] ${b.mer ? "text-[#E1E0CC] font-semibold" : "text-gray-500"}`}>
+                        {b.name}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Where Meridian Outperforms Rust & C (Compile Speed & AI Token Efficiency) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+            {ADVANTAGE_CHARTS.map((chart) => (
+              <div key={chart.title} className="bg-black/40 border border-[#4ade80]/20 rounded-2xl p-5 flex flex-col gap-4">
+                <div>
+                  <h4 className="text-[#E1E0CC] font-medium text-base">{chart.title}</h4>
+                  <p className="text-gray-500 text-[11px] font-mono">{chart.subtitle}</p>
+                </div>
+                <div className={`grid ${chart.bars.length === 2 ? "grid-cols-2" : "grid-cols-3"} gap-4 items-end h-28 pt-4 max-w-md mx-auto w-full`}>
+                  {chart.bars.map((b) => (
+                    <div key={b.name} className="flex flex-col items-center h-full justify-end gap-1.5">
+                      <span className={`text-[11px] font-mono ${b.mer ? "text-[#4ade80] font-semibold" : "text-gray-400"}`}>
+                        {b.val}
+                      </span>
+                      <div className="w-full max-w-[64px] h-16 flex items-end">
+                        <div
+                          style={{ height: `${b.pct}%` }}
+                          className={`w-full rounded-t-md ${
+                            b.mer ? "bg-[#4ade80] shadow-[0_0_16px_rgba(74,222,128,0.25)]" : "bg-white/15"
+                          }`}
+                        />
+                      </div>
+                      <span className={`text-[11px] ${b.mer ? "text-[#E1E0CC] font-semibold" : "text-gray-500"}`}>
                         {b.name}
                       </span>
                     </div>

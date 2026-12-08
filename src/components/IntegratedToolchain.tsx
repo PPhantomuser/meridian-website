@@ -3,10 +3,10 @@ import { CheckCircle2 } from "lucide-react";
 
 export function IntegratedToolchain() {
   const commands = [
-    { cmd: "merid build", desc: "Blazing fast AOT compilation." },
-    { cmd: "merid fmt", desc: "Built-in, zero-config code formatter." },
-    { cmd: "merid test", desc: "Integrated unit testing framework." },
-    { cmd: "merid pkg fetch", desc: "Native package resolution." },
+    { cmd: "meridian build", desc: "Blazing fast Cranelift AOT & wasm32 compilation." },
+    { cmd: "meridian fmt", desc: "Built-in, zero-config code formatter." },
+    { cmd: "meridian test", desc: "Integrated unit testing framework with coverage." },
+    { cmd: "meridian dap", desc: "Source-level Debug Adapter Protocol & LSP." },
   ];
 
   return (
@@ -33,15 +33,15 @@ export function IntegratedToolchain() {
             <div className="p-6 md:p-8 overflow-x-auto text-[13px] md:text-sm">
               <pre className="font-mono leading-loose">
                 <code className="text-gray-300">
-                  <span className="text-[#DEDBC8]">$</span> merid build src/main.mer<br/>
-                  <span className="text-green-400">✓</span> Compiled 42 files in 0.04s<br/><br/>
+                  <span className="text-[#DEDBC8]">$</span> meridian build src/main.mer<br/>
+                  <span className="text-green-400">✓</span> Compiled in 0.06s<br/><br/>
                   
-                  <span className="text-[#DEDBC8]">$</span> merid test<br/>
+                  <span className="text-[#DEDBC8]">$</span> meridian test<br/>
                   <span className="text-green-400">✓</span> running 14 tests<br/>
                   <span className="text-gray-500">test utils::math::add ... </span><span className="text-green-400">ok</span><br/>
                   <span className="text-green-400">✓</span> test result: ok. 14 passed; 0 failed;<br/><br/>
                   
-                  <span className="text-[#DEDBC8]">$</span> merid fmt<br/>
+                  <span className="text-[#DEDBC8]">$</span> meridian fmt<br/>
                   <span className="text-gray-400">Formatted 12 files in 0.01s</span><span className="w-2 h-4 bg-[#DEDBC8] inline-block animate-pulse align-middle ml-1" />
                 </code>
               </pre>
@@ -62,7 +62,7 @@ export function IntegratedToolchain() {
               </h2>
             </div>
             <p className="text-gray-400 text-sm md:text-base mb-12 max-w-lg leading-relaxed">
-              Say goodbye to configuration hell. The <code className="text-[#DEDBC8] bg-white/5 px-1.5 py-0.5 rounded border border-white/10 font-mono text-xs">merid</code> CLI includes everything you need.
+              Say goodbye to configuration hell. The <code className="text-[#DEDBC8] bg-white/5 px-1.5 py-0.5 rounded border border-white/10 font-mono text-xs">meridian</code> CLI includes everything you need.
             </p>
             
             <div className="flex flex-col gap-8">

@@ -16,18 +16,35 @@ Meridian bridges the gap between Python's high-level ergonomics and Rust's low-l
 
 ## 2. Toolchain & Usage
 
-Meridian ships as a unified binary (`merid`).
+Meridian (`v0.2.1`) ships as a unified binary (`meridian`).
 
-### Running Code
+### Running & Compiling Code
 To run a `.mer` file through the Virtual Machine:
 ```bash
-cargo run --bin merid -- run path/to/script.mr
+meridian run path/to/script.mer
 ```
 
-To natively AOT-compile and run a `.mer` file using the Cranelift backend:
+To natively AOT-compile a `.mer` file using the Cranelift backend (or target WebAssembly):
 ```bash
-cargo run --bin merid -- run --release path/to/script.mr
+meridian build path/to/script.mer
+meridian build --target wasm32 path/to/script.mer
 ```
+
+### AI Diagnostics, Formatting, Testing & Debugging
+```bash
+meridian check --ai-diagnostics path/to/script.mer
+meridian fmt path/to/script.mer
+meridian lint path/to/script.mer
+meridian test path/to/script.mer
+meridian lsp
+meridian dap
+```
+
+### What's New in `v0.2.1`
+- **Ergonomics:** `f"Hello {expr}"` interpolated strings, tuples `(a, b)` & destructuring, `.to_string()`, `arr.map()`, `arr.filter()`, `as` numeric casts.
+- **Networking, DB & Crypto:** `http_get`, `http_post` (`--allow-net`), `sqlite_open`, `sqlite_exec`, `sqlite_query` (`--allow-fs`), `sha256`, `hmac_sha256`, `uuid_v4`.
+- **Concurrency & Interop:** Multi-core `spawn_thread`, `thread_join`, `channel_new`, `send`, `recv`; Python FFI (`py_eval`, `py_call` with `--allow-ffi`); C FFI (`dlopen`, `dlsym`, `dlcall`).
+- **Built-in Utilities:** `regex_match`, `regex_find`, `regex_replace`, `time_format_iso`, `time_parse_iso`, `time_add_days`, `time_diff_ms`.
 
 ### Static Analysis
 To type-check a file without executing it (AI agents should use this to validate generated code!):

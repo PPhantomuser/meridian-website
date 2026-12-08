@@ -6,6 +6,7 @@ export function Hero() {
   const navItems = [
     { label: "Docs", href: "#docs" },
     { label: "Registry", href: "#registry" },
+    { label: "Benchmarks", href: "#benchmarks" },
     { label: "Extensions", href: "#extensions" },
     { label: "Community", href: "#community" }
   ];

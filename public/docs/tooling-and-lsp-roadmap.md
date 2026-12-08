@@ -1,33 +1,14 @@
-# Tooling and LSP Roadmap
+# Tooling, LSP & DAP Reference (`v0.2.1`)
 
-## Required official tools
+## Official `meridian` CLI Commands
 
-- `merid new`
-- `merid run`
-- `merid build`
-- `merid test`
-- `merid fmt`
-- `merid doc`
-- `merid ast`
-
-## Editor and IDE direction
-
-Meridian should support a real LSP implementation using shared compiler crates.
-The LSP should not be a drifting reimplementation.
-
-## Early tooling goals
-
-- diagnostics,
-- formatting,
-- AST export,
-- test running,
-- simple docs generation.
-
-## Later tooling goals
-
-- go-to-definition,
-- hover,
-- completion,
-- structural refactors,
-- codemods,
-- machine-consumable analysis outputs.
+- `meridian new <name>` — scaffold a new `.mer` project with `Meridian.toml`
+- `meridian check [--ai-diagnostics] <file.mer>` — type, borrow, and capability check (with compact JSON diagnostics)
+- `meridian run [--allow-fs|--allow-net|--allow-run|--allow-ffi|--allow-all] <file.mer>` — run on the Meridian VM
+- `meridian build [--target native|wasm32] <file.mer>` — compile to native binary (Cranelift AOT) or WebAssembly
+- `meridian test [file.mer]` — run `#[test]` unit tests with instruction coverage
+- `meridian fmt <file.mer>` & `meridian lint <file.mer>` — format and lint `.mer` code
+- `meridian repl` — interactive playground
+- `meridian lsp` — Language Server Protocol (hover, completion, diagnostics)
+- `meridian dap` — Debug Adapter Protocol (breakpoints, stack traces, variables, stepping)
+- `meridian pkg fetch|search|login|publish` — package management and registry publishing

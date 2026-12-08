@@ -18,15 +18,26 @@ Meridian was born out of a need for a language that bridges the gap between high
 
 ---
 
-## Chapter 2: Toolchain & Usage
+## Chapter 2: Toolchain & Usage (`v0.2.1`)
 
-Meridian ships as a unified, zero-configuration binary called `merid`. You don't need a complex build setup to get started.
+Meridian ships as a unified, zero-configuration binary called `meridian`. You don't need a complex build setup to get started.
 
-### Running Code
+### Running & Compiling Code
 To run a script (`.mer` file) through the Virtual Machine:
 ```bash
-cargo run --bin merid -- run path/to/script.mer
+meridian run path/to/script.mer
 ```
+To compile to a native executable (Cranelift AOT) or WebAssembly (`wasm32`):
+```bash
+meridian build path/to/script.mer
+meridian build --target wasm32 path/to/script.mer
+```
+For debugging and IDE integration, Meridian also includes `meridian lsp`, `meridian dap` (Debug Adapter Protocol), `meridian fmt`, `meridian lint`, `meridian test`, and `meridian check --ai-diagnostics`.
+
+### `v0.2.1` Standard Features Highlights
+- **Ergonomics:** `f"Hello {name}"` interpolated strings, tuples `(a, b)` & `let (x, y) = ...`, `.to_string()`, `arr.map()`, `arr.filter()`.
+- **HTTP, SQLite & Crypto:** `http_get`, `http_post` (`--allow-net`), `sqlite_open`, `sqlite_exec`, `sqlite_query` (`--allow-fs`), `sha256`, `hmac_sha256`, `uuid_v4`.
+- **Concurrency & Interop:** `spawn_thread`, `thread_join`, `channel_new`, `send`, `recv`, `py_eval`/`py_call` (`meridian-py` with `--allow-ffi`), `dlopen`/`dlsym`/`dlcall`, `regex_*`, and `time_*` (ISO-8601 + timezones).
 
 To compile and run natively using Cranelift (for maximum speed):
 ```bash

@@ -4,6 +4,7 @@ import { CodeShowcase } from "../components/CodeShowcase";
 import { DocsSection } from "../components/DocsSection";
 import { Registry } from "../components/Registry";
 import { ArchitectureGrid } from "../components/ArchitectureGrid";
+import { BenchmarksSection } from "../components/BenchmarksSection";
 import { IntegratedToolchain } from "../components/IntegratedToolchain";
 import { QuickStart } from "../components/QuickStart";
 import { ExtensionsSection } from "../components/ExtensionsSection";
@@ -19,6 +20,7 @@ export default function Home() {
       <DocsSection />
       <Registry />
       <ArchitectureGrid />
+      <BenchmarksSection />
       <IntegratedToolchain />
       <QuickStart />
       <ExtensionsSection />

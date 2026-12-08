@@ -32,7 +32,7 @@ export function DocsSection() {
     },
     {
       title: "CLI & Toolchain Reference",
-      desc: "Master the merid command line, built-in formatter, and native testing framework.",
+      desc: "Master the meridian command line, built-in formatter, debugger (DAP), and native testing framework.",
       icon: <Terminal className="w-5 h-5 text-[#DEDBC8]" />,
       href: "/docs/tooling-and-lsp-roadmap"
     },

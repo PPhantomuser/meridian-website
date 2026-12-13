@@ -1,4 +1,4 @@
-# Tooling, LSP & DAP Reference (`v0.2.1`)
+# Tooling, LSP & DAP Reference (`v0.2.2`)
 
 ## Official `meridian` CLI Commands
 
@@ -11,4 +11,4 @@
 - `meridian repl` — interactive playground
 - `meridian lsp` — Language Server Protocol (hover, completion, diagnostics)
 - `meridian dap` — Debug Adapter Protocol (breakpoints, stack traces, variables, stepping)
-- `meridian pkg fetch|search|login|publish` — package management and registry publishing
+- `meridian pkg add|fetch|search|login|publish` — package management and registry publishing

@@ -1,4 +1,4 @@
-# FFI and Interoperability (`v0.2.1`)
+# FFI and Interoperability (`v0.2.2`)
 
 ## Status
 

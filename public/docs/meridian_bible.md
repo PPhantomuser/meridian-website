@@ -32,27 +32,27 @@ meridian build --target wasm32 path/to/script.mer
 ```
 For debugging and IDE integration, Meridian also includes `meridian lsp`, `meridian dap` (Debug Adapter Protocol), `meridian fmt`, `meridian lint`, `meridian test`, and `meridian check --ai-diagnostics`.
 
-### `v0.2.1` Standard Features Highlights
-- **Ergonomics:** `f"Hello {name}"` interpolated strings, tuples `(a, b)` & `let (x, y) = ...`, `.to_string()`, `arr.map()`, `arr.filter()`.
-- **HTTP, SQLite & Crypto:** `http_get`, `http_post` (`--allow-net`), `sqlite_open`, `sqlite_exec`, `sqlite_query` (`--allow-fs`), `sha256`, `hmac_sha256`, `uuid_v4`.
-- **Concurrency & Interop:** `spawn_thread`, `thread_join`, `channel_new`, `send`, `recv`, `py_eval`/`py_call` (`meridian-py` with `--allow-ffi`), `dlopen`/`dlsym`/`dlcall`, `regex_*`, and `time_*` (ISO-8601 + timezones).
+### `v0.2.2` Standard Features Highlights
+- **Operators & Ergonomics:** `%` (modulo), `!` (logical NOT), `f"Hello {name}"` interpolated strings, tuples `(a, b)` & `let (x, y) = ...`, `.to_string()`, `arr.map()`, `arr.filter()`.
+- **HTTP, SQLite & Crypto (VM & AOT):** `http_get`, `http_post` (`--allow-net`), `sqlite_open`, `sqlite_exec`, `sqlite_query` (`--allow-fs`, including Windows `sqlite3.dll`), `sha256`, `hmac_sha256`, `uuid_v4`.
+- **Full Stdlib AOT Parity & Concurrency:** `math_*`, `hashset_*`, `string_split`/`substring`, `json_parse`, `read_file`/`file_*`/`read_dir`, `env_var`/`env_args`, `sleep_ms`, `process_output`, `tcp_*`, `spawn_thread`, `thread_join`, `channel_new`, `send`, `recv`, `py_eval`/`py_call` (`meridian-py` with `--allow-ffi`), `dlopen`/`dlsym`/`dlcall`, `regex_*`, and `time_*` (ISO-8601 + timezones).
 
-To compile and run natively using Cranelift (for maximum speed):
+To compile a standalone native binary using Cranelift AOT:
 ```bash
-cargo run --bin merid -- run --release path/to/script.mer
+meridian build path/to/script.mer
 ```
 
 ### Static Analysis & Type Checking
-If you want to verify your code without running it (highly recommended for AI agents before proposing code):
+If you want to verify your code without running it (recommended for AI agents before proposing code):
 ```bash
-cargo run --bin merid -- check path/to/script.mer
+meridian check --ai-diagnostics path/to/script.mer
 ```
-*(If errors exist, the CLI will output a structured JSON array of diagnostics, pinpointing the exact byte offsets and issues.)*
+*(If errors exist, the CLI outputs a structured JSON array of diagnostics pinpointing exact byte offsets and spans.)*
 
 ### Formatting & Linting
-Meridian uses a built-in formatter and linter. All code must adhere to standard formatting to reduce cognitive load:
+Meridian uses a built-in formatter and linter:
 ```bash
-cargo run --bin merid -- fmt path/to/script.mer
+meridian fmt path/to/script.mer
 cargo run --bin merid -- lint path/to/script.mer
 ```
 

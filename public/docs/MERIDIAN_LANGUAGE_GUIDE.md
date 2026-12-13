@@ -40,24 +40,23 @@ meridian lsp
 meridian dap
 ```
 
-### What's New in `v0.2.1`
-- **Ergonomics:** `f"Hello {expr}"` interpolated strings, tuples `(a, b)` & destructuring, `.to_string()`, `arr.map()`, `arr.filter()`, `as` numeric casts.
-- **Networking, DB & Crypto:** `http_get`, `http_post` (`--allow-net`), `sqlite_open`, `sqlite_exec`, `sqlite_query` (`--allow-fs`), `sha256`, `hmac_sha256`, `uuid_v4`.
-- **Concurrency & Interop:** Multi-core `spawn_thread`, `thread_join`, `channel_new`, `send`, `recv`; Python FFI (`py_eval`, `py_call` with `--allow-ffi`); C FFI (`dlopen`, `dlsym`, `dlcall`).
-- **Built-in Utilities:** `regex_match`, `regex_find`, `regex_replace`, `time_format_iso`, `time_parse_iso`, `time_add_days`, `time_diff_ms`.
+### What's New in `v0.2.2`
+- **Operators & Safety:** `%` (modulo) and `!` (logical NOT) across VM, AOT, JIT, and WASM; clean `Division by zero` runtime error in AOT; suppressed cascading `[MER0155]` diagnostics.
+- **Standalone AOT & Full Stdlib Parity:** Standalone `meridian build` outside `target/`, `meridian pkg add <name>`, plus full AOT support for `math_*`, `hashset_*`, `string_split`/`substring`, `json_parse`, `read_file`/`file_*`/`read_dir`, `env_*`, `sleep_ms`, `process_output`, and `tcp_*`.
+- **Ergonomics & Interop:** `f"Hello {expr}"` interpolated strings, tuples `(a, b)` & destructuring, `.to_string()`, `arr.map()`, `arr.filter()`, `as` numeric casts, `http_get`/`http_post`, `sqlite_*` (Unix + Windows `sqlite3.dll`), `sha256`/`hmac_sha256`/`uuid_v4`, `spawn_thread`/`channel_new`, `py_eval`/`py_call`, `dlopen`/`dlsym`/`dlcall`, `regex_*`, and `time_*`.
 
 ### Static Analysis
-To type-check a file without executing it (AI agents should use this to validate generated code!):
+To type-check a file without executing it (AI agents should use this to validate generated code):
 ```bash
-cargo run --bin merid -- check path/to/script.mr
+meridian check --ai-diagnostics path/to/script.mer
 ```
-*(If errors exist, the CLI will output a structured JSON array of `Diagnostic` objects.)*
+*(If errors exist, the CLI outputs a structured JSON array of `Diagnostic` objects.)*
 
 ### Formatting & Linting
-Meridian uses zero-configuration tools. All code must be formatted:
+Meridian uses zero-configuration tools. Format and lint with:
 ```bash
-cargo run --bin merid -- fmt path/to/script.mr
-cargo run --bin merid -- lint path/to/script.mr
+meridian fmt path/to/script.mer
+meridian lint path/to/script.mer
 ```
 
 ---

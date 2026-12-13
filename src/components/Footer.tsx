@@ -4,18 +4,28 @@ import { WordsPullUpMultiStyle } from "./WordsPullUp";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight, Github, Twitter, MessageSquare, Copy, Check } from "lucide-react";
 
+function detectInitialOS(): string {
+  if (typeof navigator !== "undefined") {
+    const ua = navigator.userAgent.toLowerCase();
+    if (ua.includes("win")) return "Windows";
+    if (ua.includes("linux")) return "Linux";
+  }
+  return "macOS";
+}
+
 export function Footer() {
-  const [os, setOs] = useState("macOS");
+  const [os, setOs] = useState(detectInitialOS);
   const [version, setVersion] = useState("v0.2.2");
   const [copiedCmd, setCopiedCmd] = useState(false);
 
   const getDownloadUrl = () => {
+    const macFile = version === "v0.2.0" || version === "v0.2.1" ? "meridian-mac-arm64" : "meridian-mac-arm64.pkg";
     const file =
       os === "Windows"
         ? "meridian-windows-x86_64.exe"
         : os === "Linux"
           ? "meridian-linux-x86_64"
-          : "meridian-mac-arm64";
+          : macFile;
     if (version === "v0.2.0") {
       return `https://github.com/PPhantomuser/meridian-lang/releases/download/v0.2.0/${file}`;
     }

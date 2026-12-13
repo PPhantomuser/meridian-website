@@ -51,7 +51,7 @@ export function DocsSection() {
         <div className="text-center flex flex-col items-center">
           <div className="flex items-center gap-4 mb-6">
             <img src="/meridian-logo.svg" alt="Meridian Logo" className="w-10 h-10 md:w-12 md:h-12 object-contain" />
-            <h2 className="text-[#E1E0CC] text-3xl md:text-5xl font-medium tracking-tight">Comprehensive Documentation.</h2>
+            <h2 className="text-[#E1E0CC] text-3xl md:text-5xl font-medium tracking-tight">Documentation.</h2>
           </div>
         </div>
 

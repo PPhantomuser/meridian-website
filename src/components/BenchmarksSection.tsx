@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 const OVERALL_BARS = [
   { name: "C (clang -O3)", value: 23.6, label: "23.6×", highlight: false },
   { name: "Rust (rustc -O)", value: 22.7, label: "22.7×", highlight: false },
-  { name: "Meridian 0.2.1", value: 14.8, label: "14.8×", highlight: true },
+  { name: "Meridian 0.2.2", value: 14.8, label: "14.8×", highlight: true },
   { name: "Node.js (V8)", value: 6.5, label: "6.5×", highlight: false },
   { name: "Python 3.12", value: 1.0, label: "1.0×", highlight: false },
 ];
@@ -13,22 +13,22 @@ const MINI_CHARTS = [
     title: "Recursive Compute",
     subtitle: "fib(38) — ms (lower is better)",
     bars: [
-      { name: "C", val: "108", pct: 35, mer: false },
-      { name: "Rust", val: "110", pct: 36, mer: false },
-      { name: "Meridian", val: "185", pct: 52, mer: true },
-      { name: "Node", val: "289", pct: 70, mer: false },
-      { name: "Python", val: "3514", pct: 100, mer: false },
+      { name: "C", val: "111", pct: 35, mer: false },
+      { name: "Rust", val: "113", pct: 36, mer: false },
+      { name: "Meridian", val: "196", pct: 54, mer: true },
+      { name: "Node", val: "292", pct: 70, mer: false },
+      { name: "Python", val: "3533", pct: 100, mer: false },
     ],
   },
   {
     title: "10M f64 Loop",
     subtitle: "Leibniz Pi — ms (lower is better)",
     bars: [
-      { name: "Rust", val: "20.5", pct: 25, mer: false },
-      { name: "C", val: "20.6", pct: 25, mer: false },
-      { name: "Node", val: "40.2", pct: 45, mer: false },
-      { name: "Meridian", val: "44.0", pct: 48, mer: true },
-      { name: "Python", val: "811.8", pct: 100, mer: false },
+      { name: "Rust", val: "22.3", pct: 25, mer: false },
+      { name: "C", val: "23.4", pct: 26, mer: false },
+      { name: "Node", val: "40.6", pct: 45, mer: false },
+      { name: "Meridian", val: "45.2", pct: 49, mer: true },
+      { name: "Python", val: "386.4", pct: 100, mer: false },
     ],
   },
   {
@@ -46,12 +46,12 @@ const MINI_CHARTS = [
 
 const ADVANTAGE_CHARTS = [
   {
-    title: "Compile Speed (9.7× Faster Than Rust)",
-    subtitle: "fib AOT build — ms (lower is better)",
+    title: "Compile Speed (4.6× Faster Than Rust)",
+    subtitle: "Standalone AOT build — ms (lower is better)",
     bars: [
-      { name: "Meridian", val: "66.1 ms", pct: 14, mer: true },
-      { name: "C (-O3)", val: "325.8 ms", pct: 52, mer: false },
-      { name: "Rust (-O)", val: "638.6 ms", pct: 100, mer: false },
+      { name: "Meridian", val: "117.3 ms", pct: 22, mer: true },
+      { name: "C (-O3)", val: "101.7 ms", pct: 19, mer: false },
+      { name: "Rust (-O)", val: "537.4 ms", pct: 100, mer: false },
     ],
   },
   {
@@ -65,11 +65,11 @@ const ADVANTAGE_CHARTS = [
 ];
 
 const TABLE_ROWS = [
-  { metric: "fib(38) (39,088,169)", mer: "184.68 ms", c: "108.19 ms", rs: "110.17 ms", node: "289.22 ms", py: "3,513.75 ms" },
-  { metric: "10M IEEE-754 f64 Loop", mer: "43.99 ms", c: "20.61 ms", rs: "20.49 ms", node: "40.20 ms", py: "811.80 ms" },
+  { metric: "fib(38) (39,088,169)", mer: "196.3 ms", c: "111.3 ms", rs: "113.3 ms", node: "291.8 ms", py: "3,533.3 ms" },
+  { metric: "10M IEEE-754 f64 Loop", mer: "45.2 ms", c: "23.4 ms", rs: "22.3 ms", node: "40.6 ms", py: "386.4 ms" },
   { metric: "Primes ≤ 100,000 (9,592)", mer: "15.74 ms", c: "12.42 ms", rs: "13.53 ms", node: "34.61 ms", py: "110.10 ms" },
   { metric: "Text + JSON (50k iters)", mer: "0.04s (564 B)", c: "—", rs: "0.00s (644 B+)", node: "—", py: "0.09s (383 B)" },
-  { metric: "Compile Time (fib)", mer: "66.1 ms", c: "325.8 ms", rs: "638.6 ms", node: "—", py: "—" },
+  { metric: "Compile Time (standalone)", mer: "117.3 ms", c: "101.7 ms", rs: "537.4 ms", node: "—", py: "—" },
   { metric: "AI Error JSON Size", mer: "268 B", c: "—", rs: "2,285 B", node: "—", py: "Runtime only" },
   { metric: "fib Source Size", mer: "145 B", c: "146 B", rs: "146 B", node: "96 B", py: "137 B" },
   { metric: "Toolchain Footprint", mer: "2.78 MB", c: "~100+ MB", rs: "Multi-GB", node: "~120 MB", py: "~100 MB+" },
@@ -90,9 +90,9 @@ export function BenchmarksSection() {
             </h2>
           </div>
           <p className="text-gray-400 text-sm md:text-base leading-relaxed">
-            Measured on Apple Silicon (median of 3 runs, isolated binaries) comparing Meridian v0.2.1 Cranelift AOT against C (clang -O3), Rust (rustc -O), Node.js (V8), and Python 3.12. Meridian delivers{" "}
-            <span className="text-[#E1E0CC]">7×–19× faster compute than Python</span>,{" "}
-            <span className="text-[#E1E0CC]">9.7× faster compiles than rustc -O</span>, and{" "}
+            Measured on Apple Silicon (median of 3 runs, isolated binaries) comparing Meridian v0.2.2 Cranelift AOT against C (clang -O3), Rust (rustc -O), Node.js (V8), and Python 3.12. Meridian delivers{" "}
+            <span className="text-[#E1E0CC]">8.5×–18× faster compute than Python</span>,{" "}
+            <span className="text-[#E1E0CC]">4.6× faster standalone compiles than rustc -O</span>, and{" "}
             <span className="text-[#E1E0CC]">8.5× smaller AI error diagnostics</span>.
           </p>
         </div>
@@ -115,7 +115,7 @@ export function BenchmarksSection() {
             </div>
             <div className="inline-flex items-center gap-2 bg-[#DEDBC8]/10 border border-[#DEDBC8]/30 text-[#DEDBC8] rounded-full px-3.5 py-1.5 text-xs font-mono w-fit">
               <span className="w-2 h-2 rounded-full bg-[#4ade80]" />
-              Meridian 0.2.1 AOT
+              Meridian 0.2.2 AOT
             </div>
           </div>
 
@@ -229,7 +229,7 @@ export function BenchmarksSection() {
               <thead>
                 <tr className="border-b border-white/10 text-gray-400">
                   <th className="py-3 pr-4 font-medium">Benchmark</th>
-                  <th className="py-3 px-3 font-semibold text-[#4ade80] bg-[#4ade80]/10 rounded-t-lg">Meridian 0.2.1</th>
+                  <th className="py-3 px-3 font-semibold text-[#4ade80] bg-[#4ade80]/10 rounded-t-lg">Meridian 0.2.2</th>
                   <th className="py-3 px-3 font-medium">C (-O3)</th>
                   <th className="py-3 px-3 font-medium">Rust (-O)</th>
                   <th className="py-3 px-3 font-medium">Node V8</th>
@@ -250,7 +250,7 @@ export function BenchmarksSection() {
               </tbody>
             </table>
             <p className="text-gray-500 text-[11px] font-mono mt-4 leading-relaxed">
-              * Measured on Apple Silicon using Apple clang 17.0.0 (-O3), rustc 1.96.1 (-O), Node.js v22.23.2, Python 3.12.3, and Meridian 0.2.1 AOT (Cranelift).
+              * Measured on Apple Silicon using Apple clang 17.0.0 (-O3), rustc 1.96.1 (-O), Node.js v22.23.2, Python 3.12.3, and Meridian 0.2.2 AOT (Cranelift).
             </p>
           </motion.div>
 
@@ -291,7 +291,7 @@ export function BenchmarksSection() {
 
               <circle cx="290" cy="54" r="7" fill="#4ade80" />
               <circle cx="290" cy="54" r="12" fill="rgba(74,222,128,0.2)" />
-              <text x="278" y="38" fill="#E1E0CC" fontSize="11" fontWeight="bold" textAnchor="middle">Meridian 0.2.1</text>
+              <text x="278" y="38" fill="#E1E0CC" fontSize="11" fontWeight="bold" textAnchor="middle">Meridian 0.2.2</text>
 
               <circle cx="235" cy="108" r="5" fill="#9ca3af" />
               <text x="245" y="111" fill="#9ca3af" fontSize="10">Node.js V8</text>

@@ -1,8 +1,6 @@
-# The Meridian Programming Language: A Comprehensive Guide (The "Bible")
+# The Meridian Programming Language Reference
 
-Welcome to the definitive guide for **Meridian**! Whether you are a seasoned developer coming from Python, Rust, Swift, or C++, or you are an AI agent looking to understand the core semantics of the language, this guide will serve as your complete reference.
-
-Meridian is a serious, compiled-first programming language designed from the ground up for the era of Human-AI Pair Programming. After reading this, you will have all the knowledge necessary to build any project, logic, or system using Meridian.
+**Meridian** is a compiled-first, statically typed language built for fast native binaries and deterministic AI tooling. This reference covers every core construct, from variables and ownership to concurrency and FFI.
 
 ---
 
@@ -18,7 +16,7 @@ Meridian was born out of a need for a language that bridges the gap between high
 
 ---
 
-## Chapter 2: Toolchain & Usage (`v0.2.1`)
+## Chapter 2: Toolchain & Usage (`v0.2.2`)
 
 Meridian ships as a unified, zero-configuration binary called `meridian`. You don't need a complex build setup to get started.
 
@@ -246,19 +244,19 @@ fn read_config(path: String) -> Result<String, IOError> {
 If you are a human, you'll love Meridian for its speed, safety, and modern syntax.
 If you are an AI, you'll love Meridian because:
 1. **No Token Ambiguity**: Keyword-heavy syntax (`fn`, `let`, `mut`, `match`) means the language is easily tokenized and understood by LLMs.
-2. **Structured Errors**: The `merid check --json` output lets AIs programmatically understand what went wrong and fix it without scraping string text.
+2. **Structured Errors**: `meridian check --ai-diagnostics` emits JSON errors so agents can fix exact spans without regex-scraping text.
 3. **CST-Preserving AST**: AIs can diff and patch code at the AST structural level, avoiding indentation and whitespace hallucinations.
 
 ---
 
-## Conclusion
-You are now equipped to write, analyze, and build robust software in Meridian. Focus on expression-based logic, respect the borrow checker, and leverage pattern matching. Happy coding!
+## Summary
+Use expression-based control flow, explicit `Int`/`Number` types, `unsafe { ... }` blocks for capability-gated calls, and `meridian check --ai-diagnostics` before building native binaries.
 
 ---
 
 ## Appendix: 10 Practical Examples in Meridian
 
-This appendix provides 10 real-world examples of Meridian code, ranging from basic syntax to advanced memory safety and networking. You can copy these into a `.mer` file and run them using `cargo run --bin merid -- run <file.mer>`.
+This appendix lists 10 runnable Meridian examples. Save any snippet to a `.mer` file and run it with `meridian run <file.mer>`.
 
 ### Example 1: Hello World
 **Problem Statement:** You want to print a simple message to the console.

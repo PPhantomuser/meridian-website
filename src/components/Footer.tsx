@@ -5,7 +5,7 @@ import { ArrowRight, Github, Twitter, MessageSquare } from "lucide-react";
 
 export function Footer() {
   const [os, setOs] = useState("macOS");
-  const [version, setVersion] = useState("v0.2.1");
+  const [version, setVersion] = useState("v0.2.2");
 
   const getDownloadUrl = () => {
     const file =
@@ -20,14 +20,21 @@ export function Footer() {
     if (version === "v0.2.1") {
       return `https://github.com/PPhantomuser/meridian-lang/releases/download/v0.2.1/${file}`;
     }
+    if (version === "v0.2.2") {
+      return `https://github.com/PPhantomuser/meridian-lang/releases/download/v0.2.2/${file}`;
+    }
     return `https://github.com/PPhantomuser/meridian-lang/releases/latest/download/${file}`;
   };
+  const installCmd =
+    os === "Windows"
+      ? "irm https://raw.githubusercontent.com/PPhantomuser/meridian-lang/main/install.ps1 | iex"
+      : "curl --http1.1 -fsSL https://raw.githubusercontent.com/PPhantomuser/meridian-lang/main/install.sh | sh";
   return (
     <footer className="w-full relative bg-black pt-32 pb-8 px-4 md:px-6 border-t border-white/5">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-24 md:mb-32 flex flex-col items-center">
           <WordsPullUpMultiStyle 
-            segments={[{ text: "Build the future.\nDownload Meridian.", className: "text-[#E1E0CC] text-4xl md:text-6xl lg:text-7xl font-medium tracking-tight" }]} 
+            segments={[{ text: "Install Meridian.\nStart shipping.", className: "text-[#E1E0CC] text-4xl md:text-6xl lg:text-7xl font-medium tracking-tight" }]} 
           />
           <div className="mt-12 flex flex-col items-center gap-4 w-full max-w-2xl">
             <div className="flex flex-col sm:flex-row items-center gap-3 w-full justify-center">
@@ -47,8 +54,9 @@ export function Footer() {
                   value={version}
                   onChange={(e) => setVersion(e.target.value)}
                   className="appearance-none bg-[#141414] border border-white/10 hover:border-white/20 text-[#DEDBC8] rounded-full px-5 py-3 pr-10 outline-none font-medium text-sm transition-colors cursor-pointer w-full sm:w-auto shadow-[0_0_15px_rgba(0,0,0,0.5)]">
-                  <option value="v0.2.1">v0.2.1 (Latest)</option>
-                  <option value="v0.2.0">v0.2.0 (Previous)</option>
+                  <option value="v0.2.2">v0.2.2 (Latest)</option>
+                  <option value="v0.2.1">v0.2.1 (Previous)</option>
+                  <option value="v0.2.0">v0.2.0 (Legacy)</option>
                   <option value="Nightly">Nightly</option>
                 </select>
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500 text-[10px]">▼</div>
@@ -62,8 +70,15 @@ export function Footer() {
               </a>
             </div>
             
-            <p className="text-gray-500 font-mono text-[10px] sm:text-xs mt-3 tracking-wide text-center">
+            <div className="w-full bg-[#0d0d0d] border border-white/10 rounded-xl px-4 py-3 mt-2 text-left">
+              <div className="text-[11px] uppercase tracking-wider text-gray-500 mb-1">Quick Installer ({os})</div>
+              <code className="text-xs font-mono text-[#DEDBC8] break-all select-all">{installCmd}</code>
+            </div>
+            <p className="text-gray-500 font-mono text-[10px] sm:text-xs mt-2 tracking-wide text-center">
               Release Date: {version === "v0.2.0" ? "July 2026" : "December 2026"} &bull; License: MIT &bull; Size: ~14MB &bull; {version}
+            </p>
+            <p className="text-gray-600 text-[11px] text-center">
+              For end users, use the Quick Installer or binary download above. Building the Rust compiler from source requires cloning the repo with Cargo installed.
             </p>
           </div>
         </div>

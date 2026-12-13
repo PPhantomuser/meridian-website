@@ -1,8 +1,8 @@
 # Meridian Language Guide
 
-Welcome to **Meridian**, a serious, compiled-first programming language designed from the ground up for the era of Human-AI Pair Programming.
+**Meridian** is a compiled-first, statically typed language built for both human engineers and coding agents.
 
-This guide is the definitive resource for humans and AI agents to master reading, writing, and generating Meridian code.
+This guide covers the syntax, type system, and CLI tools you need to write, check, and compile Meridian programs.
 
 ---
 
@@ -16,7 +16,7 @@ Meridian bridges the gap between Python's high-level ergonomics and Rust's low-l
 
 ## 2. Toolchain & Usage
 
-Meridian (`v0.2.1`) ships as a unified binary (`meridian`).
+Meridian (`v0.2.2`) ships as a unified binary (`meridian`).
 
 ### Running & Compiling Code
 To run a `.mer` file through the Virtual Machine:

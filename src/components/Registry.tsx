@@ -7,61 +7,61 @@ const PACKAGES = [
     title: "meridian-std",
     version: "v0.2.0",
     description: "Ergonomic collections (Stack), text utilities, and epoch time helpers compiled for VM & AOT.",
-    cmd: "meridian pkg search meridian-std",
+    cmd: "meridian pkg add meridian-std",
   },
   {
     title: "meridian-agent",
     version: "v0.2.0",
     description: "Typed AI tool-calling schemas (ToolSpec) and MCP JSON-RPC 2.0 response builders.",
-    cmd: "meridian pkg search meridian-agent",
+    cmd: "meridian pkg add meridian-agent",
   },
   {
     title: "meridian-web",
     version: "v0.2.0",
     description: "Lightweight HTTP/1.1 & JSON API response builders (HttpResponse, http_ok, http_json).",
-    cmd: "meridian pkg search meridian-web",
+    cmd: "meridian pkg add meridian-web",
   },
   {
     title: "meridian-cli",
     version: "v0.2.0",
     description: "Zero-boilerplate CLI app metadata, flag checking, and key-value argument parsing.",
-    cmd: "meridian pkg search meridian-cli",
+    cmd: "meridian pkg add meridian-cli",
   },
   {
     title: "meridian-ffi",
     version: "v0.2.0",
     description: "Safe wrappers around capability-gated C shared-library FFI (dlopen, dlsym, dlcall).",
-    cmd: "meridian pkg search meridian-ffi",
+    cmd: "meridian pkg add meridian-ffi",
   },
   {
     title: "meridian-core",
     version: "v0.2.0",
     description: "Foundational primitives, Option/Result helpers, and core language types.",
-    cmd: "meridian pkg search meridian-core",
+    cmd: "meridian pkg add meridian-core",
   },
   {
     title: "meridian-math",
     version: "v0.2.0",
     description: "Standard mathematical constants, powers, roots, and numeric utilities.",
-    cmd: "meridian pkg search meridian-math",
+    cmd: "meridian pkg add meridian-math",
   },
   {
     title: "meridian-py",
     version: "v0.3.1",
     description: "Embedded libpython FFI bridge (py_eval, py_call) gated by --allow-ffi.",
-    cmd: "meridian pkg search meridian-py",
+    cmd: "meridian pkg add meridian-py",
   },
   {
     title: "meridian-regex",
     version: "v0.3.1",
     description: "Built-in regular expression matching, search, and replacement.",
-    cmd: "meridian pkg search meridian-regex",
+    cmd: "meridian pkg add meridian-regex",
   },
   {
     title: "meridian-time",
     version: "v0.3.1",
     description: "ISO-8601 date/time formatting, parsing, timezone offsets, and durations.",
-    cmd: "meridian pkg search meridian-time",
+    cmd: "meridian pkg add meridian-time",
   },
 ];
 
@@ -77,9 +77,19 @@ function PackageCard({ title, version, description, cmd }: { title: string; vers
   return (
     <div className="bg-[#101010]/80 backdrop-blur-xl border border-white/5 rounded-[2rem] p-8 flex flex-col h-full hover:bg-[#141414] hover:border-white/10 transition-all duration-300 relative overflow-hidden group">
       <div className="absolute inset-0 bg-noise opacity-[0.03] pointer-events-none" />
-      <div className="flex items-center gap-3 mb-4 relative z-10">
-        <h3 className="text-[#E1E0CC] font-mono text-xl">{title}</h3>
-        <span className="text-[#DEDBC8]/60 text-xs px-2 py-0.5 rounded-full border border-white/10 bg-white/5">{version}</span>
+      <div className="flex items-center justify-between gap-3 mb-4 relative z-10">
+        <div className="flex items-center gap-3">
+          <h3 className="text-[#E1E0CC] font-mono text-xl">{title}</h3>
+          <span className="text-[#DEDBC8]/60 text-xs px-2 py-0.5 rounded-full border border-white/10 bg-white/5">{version}</span>
+        </div>
+        <a
+          href={`https://github.com/PPhantomuser/meridian-lang/tree/main/std/${title}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs text-gray-500 hover:text-[#DEDBC8] transition-colors font-mono"
+        >
+          Source ↗
+        </a>
       </div>
       <p className="text-gray-400 text-sm leading-relaxed mb-10 flex-grow relative z-10">{description}</p>
       

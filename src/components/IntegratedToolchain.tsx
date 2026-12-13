@@ -3,7 +3,7 @@ import { CheckCircle2 } from "lucide-react";
 
 export function IntegratedToolchain() {
   const commands = [
-    { cmd: "meridian build", desc: "Blazing fast Cranelift AOT & wasm32 compilation." },
+    { cmd: "meridian build", desc: "Cranelift AOT native binaries & wasm32 output." },
     { cmd: "meridian fmt", desc: "Built-in, zero-config code formatter." },
     { cmd: "meridian test", desc: "Integrated unit testing framework with coverage." },
     { cmd: "meridian dap", desc: "Source-level Debug Adapter Protocol & LSP." },
@@ -58,11 +58,11 @@ export function IntegratedToolchain() {
             <div className="flex items-center gap-4 mb-6">
               <img src="/meridian-logo.svg" alt="Meridian Logo" className="w-10 h-10 md:w-12 md:h-12 object-contain" />
               <h2 className="text-[#E1E0CC] text-3xl md:text-5xl font-medium tracking-tight">
-                One tool to rule them all.
+                All-in-one toolchain.
               </h2>
             </div>
             <p className="text-gray-400 text-sm md:text-base mb-12 max-w-lg leading-relaxed">
-              Say goodbye to configuration hell. The <code className="text-[#DEDBC8] bg-white/5 px-1.5 py-0.5 rounded border border-white/10 font-mono text-xs">meridian</code> CLI includes everything you need.
+              One <code className="text-[#DEDBC8] bg-white/5 px-1.5 py-0.5 rounded border border-white/10 font-mono text-xs">meridian</code> binary covers compilation, formatting, testing, and debugging.
             </p>
             
             <div className="flex flex-col gap-8">

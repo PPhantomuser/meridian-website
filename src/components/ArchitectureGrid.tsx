@@ -47,7 +47,7 @@ export function ArchitectureGrid() {
     },
     {
       title: "Compiler Internals",
-      desc: "Explore the AST, parser, and how we leverage Cranelift.",
+      desc: "Read how the lexer, parser, and Cranelift backend fit together.",
       icon: <Settings className="w-5 h-5 text-[#E1E0CC]" />,
       colSpan: "md:col-span-3",
       link: "Under the Hood",
@@ -64,7 +64,7 @@ export function ArchitectureGrid() {
             segments={headerSegments} 
             className="text-3xl md:text-5xl font-medium max-w-4xl mx-auto tracking-tight mb-6"
           />
-          <p className="text-gray-400 text-sm md:text-base max-w-lg mx-auto">From raw compilation speed to comprehensive documentation, everything is built-in.</p>
+          <p className="text-gray-400 text-sm md:text-base max-w-lg mx-auto">Compiler, VM, formatter, test runner, and docs ship in one CLI.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-6 gap-4">

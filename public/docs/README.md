@@ -4,20 +4,20 @@
 
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
   [![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)]()
-  [![Version](https://img.shields.io/badge/version-v0.1.0-orange.svg)]()
+  [![Version](https://img.shields.io/badge/version-v0.2.2-orange.svg)]()
 </div>
 
 ---
 
 ## ⚡ Why Meridian?
 
-Meridian was born out of a desire for a language that combines the **ergonomics of Python** with the **memory safety guarantees of Rust**. It is a modern, statically-typed language featuring a lightning-fast tree-walking virtual machine for local development, and an AOT (Ahead-of-Time) compiler powered by Cranelift for production deployments.
+Meridian pairs Python-style readability with Rust-style static types and memory safety. It ships a bytecode VM (`meridian run`) for fast iteration and a Cranelift AOT compiler (`meridian build`) for native machine code.
 
 ### ✨ Key Features
 * **Strict Type Safety:** Catch bugs at compile time.
 * **Dual Execution Modes:** Run fast in the VM, or compile to native machine code with Cranelift.
 * **Agentic by Design:** First-class language primitives designed for AI tool-calling, with an author-side `unsafe` gating model to mark isolated side effects (Note: this is not a caller-controlled security sandbox).
-* **Predictable Memory Model:** Uses automatic reference counting (ARC) for seamless, GC-pause-free memory management.
+* **Predictable Memory Model:** Uses automatic reference counting (ARC) for GC-pause-free memory management.
 * **Package Registry:** Features a decentralized local-filesystem registry for publishing and importing packages. The language ships with `meridian-core` and `meridian-math` as standard library packages out-of-the-box. Future versions will include network-based registry sharing.
 
 ---

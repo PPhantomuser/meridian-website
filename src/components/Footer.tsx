@@ -1,11 +1,13 @@
 "use client";
 import { useState } from "react";
 import { WordsPullUpMultiStyle } from "./WordsPullUp";
-import { ArrowRight, Github, Twitter, MessageSquare } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { ArrowRight, Github, Twitter, MessageSquare, Copy, Check } from "lucide-react";
 
 export function Footer() {
   const [os, setOs] = useState("macOS");
   const [version, setVersion] = useState("v0.2.2");
+  const [copiedCmd, setCopiedCmd] = useState(false);
 
   const getDownloadUrl = () => {
     const file =
@@ -27,8 +29,14 @@ export function Footer() {
   };
   const installCmd =
     os === "Windows"
-      ? "irm https://raw.githubusercontent.com/PPhantomuser/meridian-lang/main/install.ps1 | iex"
-      : "curl --http1.1 -fsSL https://raw.githubusercontent.com/PPhantomuser/meridian-lang/main/install.sh | sh";
+      ? "irm https://meridian-lang.vercel.app/install.ps1 | iex"
+      : "curl --http1.1 -fsSL https://meridian-lang.vercel.app/install.sh | sh";
+
+  const handleCopyCmd = () => {
+    navigator.clipboard.writeText(installCmd);
+    setCopiedCmd(true);
+    setTimeout(() => setCopiedCmd(false), 2000);
+  };
   return (
     <footer className="w-full relative bg-black pt-32 pb-8 px-4 md:px-6 border-t border-white/5">
       <div className="max-w-7xl mx-auto">
@@ -70,15 +78,55 @@ export function Footer() {
               </a>
             </div>
             
-            <div className="w-full bg-[#0d0d0d] border border-white/10 rounded-xl px-4 py-3 mt-2 text-left">
-              <div className="text-[11px] uppercase tracking-wider text-gray-500 mb-1">Quick Installer ({os})</div>
-              <code className="text-xs font-mono text-[#DEDBC8] break-all select-all">{installCmd}</code>
+            <div className="w-full bg-[#0d0d0d] border border-white/10 rounded-xl px-4 py-3 mt-2 text-left flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-[11px] uppercase tracking-wider text-gray-500 mb-1">Quick Installer ({os})</div>
+                <code className="text-xs font-mono text-[#DEDBC8] break-all select-all">{installCmd}</code>
+              </div>
+              <motion.button
+                whileTap={{ scale: 0.92 }}
+                onClick={handleCopyCmd}
+                aria-label="Copy quick installer command"
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-mono transition-all duration-200 shrink-0 cursor-pointer ${
+                  copiedCmd
+                    ? "bg-[#4ade80]/15 border-[#4ade80]/50 text-[#4ade80]"
+                    : "bg-white/5 border-white/10 text-gray-400 hover:text-[#E1E0CC] hover:border-white/25"
+                }`}
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  {copiedCmd ? (
+                    <motion.span
+                      key="copied"
+                      initial={{ scale: 0.7, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0.7, opacity: 0 }}
+                      transition={{ duration: 0.15 }}
+                      className="flex items-center gap-1.5"
+                    >
+                      <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
+                      <span>Copied</span>
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="copy"
+                      initial={{ scale: 0.7, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0.7, opacity: 0 }}
+                      transition={{ duration: 0.15 }}
+                      className="flex items-center gap-1.5"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy</span>
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </motion.button>
             </div>
             <p className="text-gray-500 font-mono text-[10px] sm:text-xs mt-2 tracking-wide text-center">
               Release Date: {version === "v0.2.0" ? "July 2026" : "December 2026"} &bull; License: MIT &bull; Size: ~14MB &bull; {version}
             </p>
-            <p className="text-gray-600 text-[11px] text-center">
-              For end users, use the Quick Installer or binary download above. Building the Rust compiler from source requires cloning the repo with Cargo installed.
+            <p className="text-gray-500 text-[11px] text-center leading-relaxed">
+              Rule of thumb: Use the Quick Installer (or binary download) to build <code className="text-[#DEDBC8]">.mer</code> apps. Only run <code className="text-gray-400">git clone</code> in a separate folder if you want to build or modify the Rust compiler from source.
             </p>
           </div>
         </div>

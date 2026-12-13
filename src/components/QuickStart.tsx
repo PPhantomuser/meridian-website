@@ -1,12 +1,13 @@
-import { motion } from "motion/react";
-import { Copy, Terminal } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { Copy, Check, Terminal } from "lucide-react";
 import { useState } from "react";
 
 export function QuickStart() {
   const [copied, setCopied] = useState(false);
+  const installCmd = "curl --http1.1 -fsSL https://meridian-lang.vercel.app/install.sh | sh";
 
   const handleCopy = () => {
-    navigator.clipboard.writeText("curl --proto '=https' --tlsv1.2 -sSf https://meridian-lang.vercel.app/install.sh | sh");
+    navigator.clipboard.writeText(installCmd);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -33,11 +34,46 @@ export function QuickStart() {
             <div className="p-6 md:p-8 flex justify-between items-center gap-4">
               <code className="text-[#DEDBC8] font-mono text-xs md:text-sm overflow-x-auto whitespace-nowrap">
                 <span className="text-gray-500 mr-4">$</span>
-                curl --proto '=https' --tlsv1.2 -sSf https://meridian-lang.vercel.app/install.sh | sh
+                {installCmd}
               </code>
-              <button onClick={handleCopy} className="text-gray-500 hover:text-[#E1E0CC] transition-colors shrink-0">
-                <Copy className="w-4 h-4" />
-              </button>
+              <motion.button
+                whileTap={{ scale: 0.92 }}
+                onClick={handleCopy}
+                aria-label="Copy install command"
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-mono transition-all duration-200 shrink-0 cursor-pointer ${
+                  copied
+                    ? "bg-[#4ade80]/15 border-[#4ade80]/50 text-[#4ade80]"
+                    : "bg-white/5 border-white/10 text-gray-400 hover:text-[#E1E0CC] hover:border-white/25"
+                }`}
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  {copied ? (
+                    <motion.span
+                      key="copied"
+                      initial={{ scale: 0.7, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0.7, opacity: 0 }}
+                      transition={{ duration: 0.15 }}
+                      className="flex items-center gap-1.5"
+                    >
+                      <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
+                      <span>Copied</span>
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="copy"
+                      initial={{ scale: 0.7, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0.7, opacity: 0 }}
+                      transition={{ duration: 0.15 }}
+                      className="flex items-center gap-1.5"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy</span>
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </motion.button>
             </div>
           </motion.div>
 
@@ -53,6 +89,9 @@ export function QuickStart() {
                 <span className="text-gray-500 mr-3">$</span>meridian run hello.mer
              </code>
           </motion.div>
+          <p className="text-gray-500 text-xs font-mono leading-relaxed">
+            Rule of thumb: Use the installer above to write <code className="text-[#DEDBC8]">.mer</code> apps (keeps your project folder clean). Only run <code className="text-gray-400">git clone</code> in a separate folder if you want to modify the Rust compiler itself.
+          </p>
         </div>
       </div>
     </section>
